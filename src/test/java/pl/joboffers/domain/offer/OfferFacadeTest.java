@@ -142,6 +142,18 @@ public class OfferFacadeTest {
         assertAll(() -> assertEquals(1L, firstOfferResponseDto.id()), () -> assertEquals(2L, secondOfferResponseDto.id()));
 
     }
+
+    @Test
+    public void should_find_offer_by_id() {
+        //given
+        final Map<String, Offer> testData = new ConcurrentHashMap<>();
+        testData.put("TestUrl1", new Offer(1L, "TestCompany1", "TestTitle1", "TestSalary1", "TestUrl1"));
+        var testOfferFacade = new OfferFacadeTestConfiguration().getOfferFacadeForTest(testData);
+
+        //when
+        OfferResponseDto offer = testOfferFacade.findOfferById(new FindByIdRequestDto(1L));
+
+        //then
+        assertThat(offer).isEqualTo(new OfferResponseDto(1L, "TestCompany1", "TestTitle1", "TestSalary1", "TestUrl1"));
+    }
 }
-
-

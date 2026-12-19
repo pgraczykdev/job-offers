@@ -39,3 +39,11 @@ services:
       - REDIS_HOSTS=local:redis:6379
     ports:
       - "8082:8081"
+
+  offers-service:
+    image: wiremock/wiremock:3.2.0
+    restart: always
+    volumes:
+      - ./wiremock/mappings:/home/wiremock/mappings:ro
+    ports:
+      - "5057:8080"

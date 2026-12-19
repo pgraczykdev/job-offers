@@ -19,6 +19,7 @@ Only registered and verified user (bearer authentication) can use application's 
 Docker files:<br>
 a) Docker-compose file - **[docker-compose.yml](https://github.com/pgraczykdev/JobOffers/blob/master/docker-compose.yml)** <br>
 b) Mongo-db admin role initialization - **[init-mongo.js](https://github.com/pgraczykdev/JobOffers/blob/master/init-mongo.js)** <br>
+c) Sample job offers served by a WireMock stub of the external offers service - **[offers.json](https://github.com/pgraczykdev/JobOffers/blob/master/wiremock/mappings/offers.json)** <br>
 
 Application endpoints can be tested using [Postman](https://www.postman.com/) or Swagger UI (default address: http://localhost:8080/swagger-ui/index.html).
 
