@@ -1,0 +1,86 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/offers"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "title": "Junior Java Developer",
+        "company": "Example Software",
+        "salary": "7 000 - 9 000 PLN",
+        "offerUrl": "https://example.com/offers/1"
+      },
+      {
+        "title": "Junior Backend Developer (Java)",
+        "company": "Sample Systems",
+        "salary": "6 500 - 8 500 PLN",
+        "offerUrl": "https://example.com/offers/2"
+      },
+      {
+        "title": "Java Developer Intern",
+        "company": "Demo Bank",
+        "salary": "4 800 - 5 500 PLN",
+        "offerUrl": "https://example.com/offers/3"
+      },
+      {
+        "title": "Junior Java/Spring Developer",
+        "company": "Test Solutions",
+        "salary": "7 500 - 10 000 PLN",
+        "offerUrl": "https://example.com/offers/4"
+      },
+      {
+        "title": "Junior Fullstack Developer (Java, Angular)",
+        "company": "Mock Labs",
+        "salary": "7 000 - 9 500 PLN",
+        "offerUrl": "https://example.com/offers/5"
+      },
+      {
+        "title": "Trainee Java Developer",
+        "company": "Placeholder IT",
+        "salary": "5 000 - 6 000 PLN",
+        "offerUrl": "https://example.com/offers/6"
+      },
+      {
+        "title": "Junior Java Developer (Microservices)",
+        "company": "Example Cloud",
+        "salary": "8 000 - 11 000 PLN",
+        "offerUrl": "https://example.com/offers/7"
+      },
+      {
+        "title": "Junior Kotlin/Java Developer",
+        "company": "Sample Mobile",
+        "salary": "7 500 - 9 500 PLN",
+        "offerUrl": "https://example.com/offers/8"
+      },
+      {
+        "title": "Junior Software Engineer (Java)",
+        "company": "Demo Insurance",
+        "salary": "7 200 - 9 800 PLN",
+        "offerUrl": "https://example.com/offers/9"
+      },
+      {
+        "title": "Junior Java Developer (Remote)",
+        "company": "Test Commerce",
+        "salary": "6 800 - 9 200 PLN",
+        "offerUrl": "https://example.com/offers/10"
+      },
+      {
+        "title": "Graduate Java Developer",
+        "company": "Mock Telecom",
+        "salary": "6 000 - 7 500 PLN",
+        "offerUrl": "https://example.com/offers/11"
+      },
+      {
+        "title": "Junior Java Developer (Integration)",
+        "company": "Placeholder Logistics",
+        "salary": "7 000 - 8 800 PLN",
+        "offerUrl": "https://example.com/offers/12"
+      }
+    ]
+  }
+}

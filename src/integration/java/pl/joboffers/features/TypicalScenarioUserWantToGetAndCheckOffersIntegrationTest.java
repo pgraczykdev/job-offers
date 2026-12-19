@@ -106,9 +106,7 @@ public class TypicalScenarioUserWantToGetAndCheckOffersIntegrationTest extends B
         String jsonWithToken = mvcResultWithToken.getResponse().getContentAsString();
         JwtResponseDto jwtResponseDto = objectMapper.readValue(jsonWithToken, JwtResponseDto.class);
         String token = jwtResponseDto.token();
-        assertAll(() -> assertThat(jwtResponseDto.username().equals("someUser")), () -> assertThat(jwtResponseDto.token().matches(String.valueOf(Pattern.compile("^([A-Za-z0-9-_=]+\\.)+([A-Za-z0-9-_=])+\\.?$")))
-
-        ));
+        assertAll(() -> assertThat(jwtResponseDto.username()).isEqualTo("someUser"), () -> assertThat(jwtResponseDto.token()).matches(Pattern.compile("^([A-Za-z0-9-_=]+\\.)+([A-Za-z0-9-_=])+\\.?$")));
         // step 7: user made GET /offers with header “Authorization: Bearer AAAA.BBBB.CCC” and system returned OK(200) with 0 offers
         //given && when && then
         MvcResult performGetResultAllOffers = mockMvc.perform(get("/offers")
@@ -159,7 +157,7 @@ public class TypicalScenarioUserWantToGetAndCheckOffersIntegrationTest extends B
 
         // step 11: user made GET /offers/9999 and system returned NOT_FOUND(404) with message “Offer with id 9999 not found”
         // given && when
-        MvcResult failedResult = mockMvc.perform(get("/offers/9999")).andExpect(status().isNotFound()).andReturn();
+        MvcResult failedResult = mockMvc.perform(get("/offers/9999").header("Authorization", "Bearer " + token)).andExpect(status().isNotFound()).andReturn();
         String failedResponse = failedResult.getResponse().getContentAsString();
 
         // then
@@ -176,17 +174,17 @@ public class TypicalScenarioUserWantToGetAndCheckOffersIntegrationTest extends B
         String offerUrlAddedToTheDatabase = expectedFirstOffer.offerUrl();
 
         //when
-        ResultActions getSingleofferById = mockMvc.perform(get("/offers/" + offerIdAddedToTheDatabase.toString()));
+        ResultActions getSingleofferById = mockMvc.perform(get("/offers/" + offerIdAddedToTheDatabase.toString()).header("Authorization", "Bearer " + token));
 
         //then
         String successfulGetResultJson = getSingleofferById.andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         OfferResponseDto offerResponseDto = objectMapper.readValue(successfulGetResultJson, OfferResponseDto.class);
         assertAll(
-                () -> assertThat(offerResponseDto.id().equals(offerIdAddedToTheDatabase)),
-                () -> assertThat(offerResponseDto.title().equals(offerTitleAddedToTheDatabase)),
-                () -> assertThat(offerResponseDto.company().equals(offerCompanyAddedToTheDatabase)),
-                () -> assertThat(offerResponseDto.salary().equals(offerSalaryAddedToTheDatabase)),
-                () -> assertThat(offerResponseDto.offerUrl().equals(offerUrlAddedToTheDatabase)));
+                () -> assertThat(offerResponseDto.id()).isEqualTo(offerIdAddedToTheDatabase),
+                () -> assertThat(offerResponseDto.title()).isEqualTo(offerTitleAddedToTheDatabase),
+                () -> assertThat(offerResponseDto.company()).isEqualTo(offerCompanyAddedToTheDatabase),
+                () -> assertThat(offerResponseDto.salary()).isEqualTo(offerSalaryAddedToTheDatabase),
+                () -> assertThat(offerResponseDto.offerUrl()).isEqualTo(offerUrlAddedToTheDatabase));
 
         // step 13: there are 2 new offers in external HTTP server
         //given && when && then
@@ -240,11 +238,11 @@ public class TypicalScenarioUserWantToGetAndCheckOffersIntegrationTest extends B
         String offerJson = mvcResult.getResponse().getContentAsString();
         OfferResponseDto responseDto = objectMapper.readValue(offerJson, OfferResponseDto.class);
         assertAll(
-                () -> assertThat(responseDto.id() != null),
-                () -> assertThat(responseDto.title().equals("Junior Java Developer")),
-                () -> assertThat(responseDto.company().equals("test")),
-                () -> assertThat(responseDto.salary().equals("5000.00 PLN")),
-                () -> assertThat(responseDto.offerUrl().equals("www.example.com")));
+                () -> assertThat(responseDto.id()).isNotNull(),
+                () -> assertThat(responseDto.title()).isEqualTo("Junior Java Developer"),
+                () -> assertThat(responseDto.company()).isEqualTo("test"),
+                () -> assertThat(responseDto.salary()).isEqualTo("5000.00 PLN"),
+                () -> assertThat(responseDto.offerUrl()).isEqualTo("www.example.com"));
         // step 17: user made GET /offers with header “Authorization: Bearer AAAA.BBBB.CCC” and system returned OK(200) with 5 offers
 
         //given && when

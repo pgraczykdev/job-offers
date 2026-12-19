@@ -22,7 +22,7 @@ joboffers:
   http:
     client:
       config:
-        uri: http://ec2-3-120-147-150.eu-central-1.compute.amazonaws.com
+        uri: http://localhost
         port: 5057
         service: /offers
         connectTimeout: 1000
@@ -33,7 +33,7 @@ scheduling:
 
 auth:
   jwt:
-    secret: ${JWT_SECRET}
+    secret: ${JWT_SECRET:}
     expirationDays: 30
     issuer: Job Offers
 

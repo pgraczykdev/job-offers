@@ -44,7 +44,7 @@ public class OfferRepositoryTestImplementation implements OfferRepository {
 
     @Override
     public Optional<Offer> findById(Long id) {
-        return Optional.ofNullable(inMemoryOfferDatabase.get(id));
+        return inMemoryOfferDatabase.values().stream().filter(offer -> offer.getId().equals(id)).findFirst();
     }
 
     @Override

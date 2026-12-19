@@ -18,7 +18,7 @@ public class JobOffersScheduler {
     private final OfferFacade offerFacade;
     private final static String SCHEDULER_START_MESSAGE = "Scheduler started at {}.";
     private final static String ADDED_OBJECTS_COUNT = "Added {} unique objects to database.";
-    private final static String SCHEDULER_END_MESSAGE = "Scheduler stopped ar {}";
+    private final static String SCHEDULER_END_MESSAGE = "Scheduler stopped at {}.";
 
     @Scheduled(fixedDelayString = "${joboffers.scheduler.fetchOccurrence}")
     public List<OfferResponseDto> fetchRemoteJobOffers() {

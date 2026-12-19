@@ -26,8 +26,8 @@ class LoginAndRegisterFacadeTest {
         UserDto result = loginAndRegisterFacade.findUserByUsername(requestDto);
         //then
         assertAll(
-                ()-> result.getUsername().equals(registration.getUsername()),
-                ()-> result.getPassword().equals(registration.getPassword())
+                () -> assertThat(result.getUsername()).isEqualTo(registration.getUsername()),
+                () -> assertThat(result.getPassword()).isEqualTo(registration.getPassword())
         );
 
     }
