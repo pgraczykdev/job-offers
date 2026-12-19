@@ -1,0 +1,96 @@
+:root {
+    --java-orange: #f89820;
+    --java-orange-dark: #a84f00;
+    --java-blue: #5382a1;
+    --java-blue-dark: #1f3b4d;
+    --background: #fff8f0;
+    --surface: #ffffff;
+    --border: #f0dcc4;
+    --text: #26323a;
+    --text-muted: #56646e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+main {
+    flex: 1;
+    padding-block: 2rem;
+}
+
+h1 {
+    margin: 0 0 1.5rem;
+    color: var(--java-blue-dark);
+    line-height: 1.2;
+}
+
+a {
+    color: var(--java-orange-dark);
+}
+
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--java-blue);
+    outline-offset: 2px;
+}
+
+.container {
+    width: 100%;
+    max-width: 60rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+}
+
+.site-header {
+    padding-block: 1rem;
+    background: var(--java-blue-dark);
+    border-bottom: 4px solid var(--java-orange);
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--java-orange);
+}
+
+.site-footer {
+    padding-block: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.4rem;
+    background: var(--java-orange);
+    color: var(--java-blue-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.button:hover {
+    background: #ffad42;
+}
+
+.message {
+    margin: 0 0 1.5rem;
+}

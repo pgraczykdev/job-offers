@@ -1,0 +1,93 @@
+.offers-filter label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+.offers-filter input {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--java-blue);
+    border-radius: 0.4rem;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.offers-count {
+    color: var(--text-muted);
+}
+
+.offers {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.offer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    overflow-wrap: anywhere;
+}
+
+.offer[hidden] {
+    display: none;
+}
+
+.offer:hover {
+    border-color: var(--java-orange);
+}
+
+.offer-title {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.offer-company,
+.offer-salary {
+    margin: 0;
+}
+
+.offer-company {
+    color: var(--text-muted);
+}
+
+.offer-salary {
+    color: var(--java-blue-dark);
+    font-weight: 600;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.offer-details {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    overflow-wrap: anywhere;
+}
+
+.offer-details dl {
+    margin: 0 0 1.5rem;
+}
+
+.offer-details dt {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.offer-details dd {
+    margin: 0 0 0.8rem;
+}

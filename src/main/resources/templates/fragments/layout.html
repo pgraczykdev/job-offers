@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | JobOffers'">JobOffers</title>
+    <link rel="stylesheet" th:href="@{/css/general.css}">
+    <link rel="stylesheet" th:href="@{/css/offers.css}">
+</head>
+<body>
+<header class="site-header" th:fragment="header">
+    <div class="container">
+        <a class="logo" th:href="@{/}">Job<span>Offers</span></a>
+    </div>
+</header>
+<footer class="site-footer" th:fragment="footer">
+    <div class="container">Job offers for Junior Java Developers</div>
+</footer>
+</body>
+</html>
