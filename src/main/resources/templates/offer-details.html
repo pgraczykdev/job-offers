@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${offer.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <a class="back-link" th:href="@{/}">Back to all offers</a>
+    <article class="offer-details">
+        <h1 th:text="${offer.title}">Title</h1>
+        <dl>
+            <dt>Company</dt>
+            <dd th:text="${offer.company}">Company</dd>
+            <dt>Salary</dt>
+            <dd class="offer-salary" th:text="${offer.salary}">Salary</dd>
+        </dl>
+        <th:block th:with="isWebLink=${#strings.startsWith(offer.offerUrl, 'https://') or #strings.startsWith(offer.offerUrl, 'http://')}">
+            <a class="button" th:if="${isWebLink}" th:href="${offer.offerUrl}" target="_blank" rel="noopener noreferrer">View original offer</a>
+            <p th:unless="${isWebLink}" th:text="'Offer address: ' + ${offer.offerUrl}">Offer address</p>
+        </th:block>
+    </article>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Junior Java Developer offers')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1>Junior Java Developer offers</h1>
+    <p class="message" th:if="${offers.isEmpty()}">There are no job offers yet.</p>
+    <th:block th:unless="${offers.isEmpty()}">
+        <div class="offers-filter" id="offers-filter" hidden>
+            <label for="offers-search">Search by title or company</label>
+            <input type="search" id="offers-search" autocomplete="off">
+        </div>
+        <p class="offers-count" role="status"><span id="offers-count" th:text="${offers.size()}">0</span> offers found</p>
+        <ul class="offers">
+            <li class="offer" th:each="offer : ${offers}">
+                <div>
+                    <h2 class="offer-title"><a th:href="@{/job-offers/{id}(id=${offer.id})}" th:text="${offer.title}">Title</a></h2>
+                    <p class="offer-company" th:text="${offer.company}">Company</p>
+                </div>
+                <p class="offer-salary" th:text="${offer.salary}">Salary</p>
+            </li>
+        </ul>
+    </th:block>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/offers.js}"></script>
+</body>
+</html>
